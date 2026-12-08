@@ -245,7 +245,7 @@ a { color: inherit; text-decoration: none; }
 .screen {
   margin: 14px 0 10px;
   width: 100%;
-  min-height: 30vh;
+  display: block;
   font-family: var(--mono);
   line-height: 1;
   letter-spacing: 0;
@@ -253,7 +253,6 @@ a { color: inherit; text-decoration: none; }
   overflow: hidden;
   color: #ecebe6;
   background: #0a0a0a;            /* always a dark room, like a cinema */
-  padding: 14px 0;
   cursor: pointer;
   user-select: none;
 }

@@ -31,14 +31,28 @@
   let idx = day % list.length;
   let playing = true, visible = false, cols = 120, rows = 45, last = 0, broken = false;
 
+  // the screen is a canvas: every character is drawn in the colour of its pixel
+  const out = screen.getContext("2d");
+  let cellW = 6, cellH = 10, dpr = 1;
   function sizeGrid() {
+    dpr = Math.min(devicePixelRatio || 1, 2);
     const w = screen.clientWidth || 800;
     cols = Math.max(48, Math.min(160, Math.floor(w / 6.2)));
     const vw = video.videoWidth || 16, vh = video.videoHeight || 9;
-    rows = Math.max(16, Math.round(cols * (vh / vw) * 0.6));  // line-height 1, glyph width 0.6em
+    rows = Math.max(16, Math.round(cols * (vh / vw) * 0.6));  // glyph ~0.6 as wide as tall
     cv.width = cols; cv.height = rows;
-    // fit the font so `cols` characters fill the width
-    screen.style.fontSize = (w / cols / 0.6) + "px";
+    cellW = w / cols; cellH = cellW / 0.6;
+    screen.width = Math.round(w * dpr);
+    screen.height = Math.round(rows * cellH * dpr);
+    screen.style.height = rows * cellH + "px";
+    out.setTransform(dpr, 0, 0, dpr, 0, 0);
+    out.font = `500 ${cellH}px "JetBrains Mono", ui-monospace, monospace`;
+    out.textBaseline = "top";
+  }
+  function message(txt) {
+    out.fillStyle = "#0a0a0a"; out.fillRect(0, 0, screen.width, screen.height);
+    out.fillStyle = "#ecebe6"; out.font = `12px "JetBrains Mono", monospace`;
+    out.fillText(txt, 16, 24);
   }
 
   function labels() {
@@ -65,20 +79,25 @@
     try {
       ctx.drawImage(video, 0, 0, cols, rows);
       const px = ctx.getImageData(0, 0, cols, rows).data;
-      let out = "";
+      out.fillStyle = "#0a0a0a";
+      out.fillRect(0, 0, cols * cellW, rows * cellH);
       for (let y = 0; y < rows; y++) {
         for (let x = 0; x < cols; x++) {
           const k = (y * cols + x) * 4;
-          let l = (.2126 * px[k] + .7152 * px[k + 1] + .0722 * px[k + 2]) / 255;
+          const r = px[k], g = px[k + 1], b = px[k + 2];
+          let l = (.2126 * r + .7152 * g + .0722 * b) / 255;
           l = Math.pow(l, .8);                                // lift the mid-tones a little
-          out += RAMP[Math.min(RAMP.length - 1, (l * RAMP.length) | 0)];
+          const ch = RAMP[Math.min(RAMP.length - 1, (l * RAMP.length) | 0)];
+          if (ch === " ") continue;
+          // brighten dark pixels so their colour still reads on the black screen
+          const m = 1 / Math.max(.5, Math.max(r, g, b) / 255);
+          out.fillStyle = `rgb(${Math.min(255, r * m) | 0},${Math.min(255, g * m) | 0},${Math.min(255, b * m) | 0})`;
+          out.fillText(ch, x * cellW, y * cellH);
         }
-        out += "\n";
       }
-      screen.textContent = out;
     } catch (e) {                                           // file:// pages can't read video pixels
       broken = true;
-      screen.textContent = "\n\n   " + tr(L.error);
+      message(tr(L.error));
     }
   }
 

@@ -28,7 +28,7 @@
 
   // "screening of the day": the same clip all day, changes every day
   const day = Math.floor(Date.now() / 864e5);
-  let idx = day % list.length;
+  let idx = 0;                                              // always open on the first clip in theater.js
   let playing = true, visible = false, cols = 120, rows = 45, last = 0, broken = false;
 
   // the screen is a canvas: every character is drawn in the colour of its pixel
@@ -58,7 +58,7 @@
   function labels() {
     const c = list[idx];
     title.textContent = `${tr(L.now)}: ${tr(c.title)}`;
-    meta.textContent = `${idx + 1}/${list.length}` + (idx === day % list.length ? ` · ${tr(L.daily)}` : "");
+    meta.textContent = `${idx + 1}/${list.length}` + "";
     btnPlay.textContent = playing ? tr(L.pause) : tr(L.play);
     $(".t-foot a").textContent = tr(L.credit);
   }

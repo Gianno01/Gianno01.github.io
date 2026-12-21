@@ -67,13 +67,16 @@ window.PROJECTS = [
     },
     cover: "assets/ar-previs/cover.jpg",
     media: [
+      { type: "youtube", id: "VNkX_tJckC4" },
       { type: "video", src: "assets/ar-previs/reel.mp4" },
-      { type: "image", src: "assets/ar-previs/cover.jpg" },
-      { type: "image", src: "assets/ar-previs/still375.jpg" },
-      { type: "image", src: "assets/ar-previs/still690.jpg" },
-      { type: "image", src: "assets/ar-previs/still1030.jpg" }
+      { type: "image", src: "assets/ar-previs/voice.jpg" },
+      { type: "image", src: "assets/ar-previs/gizmo.jpg" },
+      { type: "image", src: "assets/ar-previs/inventory.jpg" },
+      { type: "image", src: "assets/ar-previs/occlusion.jpg" },
+      { type: "image", src: "assets/ar-previs/lights.jpg" },
+      { type: "image", src: "assets/ar-previs/final.jpg" }
     ],
-    links: [{ label: "youtube", url: "https://youtu.be/npFskRwPXWU" }]
+    links: [{ label: "youtube", url: "https://youtu.be/VNkX_tJckC4" }]
   },
   {
     date: "26-07-01", // ~
@@ -275,7 +278,7 @@ window.PROJECTS = [
     title: "Risonanze: A Musical XR Experience",
     role: { it: "Sceneggiatura e presa diretta audio", en: "Screenplay and on-set sound recording" },
     egg: { youtube: "XEUcYnDQ6ok", after: 3 },   // easter egg: apri e chiudi 3 volte
-    tags: ["XR", "film"],
+    tags: ["XR", "CINEMA"],
     where: { it: "Cinema immersivo", en: "Immersive cinema" },
     text: {
       it: "Cortometraggio a 360° al Conservatorio di Torino, dentro l'orchestra. Sceneggiatura e presa diretta audio.",

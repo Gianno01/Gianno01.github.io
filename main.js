@@ -41,7 +41,7 @@
     try { localStorage.setItem("theme", theme()); } catch (e) {}
     paintTheme();
   });
-  let FG = "236,235,230", AC = "215,255,58";
+  let FG = "236,235,230", AC = "255,59,59";
   function readColors() {
     const cs = getComputedStyle(document.documentElement);
     FG = cs.getPropertyValue("--fg-rgb").trim() || FG;
